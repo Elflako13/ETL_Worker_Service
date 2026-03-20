@@ -1,0 +1,6 @@
+@SocialCommentsApi_HostAddress = http://localhost:5262
+
+GET {{SocialCommentsApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

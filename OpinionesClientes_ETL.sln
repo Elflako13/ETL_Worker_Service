@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37111.16 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ETL_OpinionesClientes", "ETL_OpinionesClientes\ETL_OpinionesClientes.csproj", "{DBE460DC-FDA5-4DB5-8185-5C92CD8FF45C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialCommentsApi", "SocialCommentsApi\SocialCommentsApi.csproj", "{33C463AC-B8DD-4EBE-8CC5-6B5D52F886DF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DBE460DC-FDA5-4DB5-8185-5C92CD8FF45C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DBE460DC-FDA5-4DB5-8185-5C92CD8FF45C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DBE460DC-FDA5-4DB5-8185-5C92CD8FF45C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DBE460DC-FDA5-4DB5-8185-5C92CD8FF45C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33C463AC-B8DD-4EBE-8CC5-6B5D52F886DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33C463AC-B8DD-4EBE-8CC5-6B5D52F886DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33C463AC-B8DD-4EBE-8CC5-6B5D52F886DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33C463AC-B8DD-4EBE-8CC5-6B5D52F886DF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {240D0CF8-2C09-4C87-82BD-9E78563D47EF}
+	EndGlobalSection
+EndGlobal

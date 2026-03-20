@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nuevo perfil",
+    "Projects": [
+      {
+        "Path": "ETL_OpinionesClientes\\ETL_OpinionesClientes.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "SocialCommentsApi\\SocialCommentsApi.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
