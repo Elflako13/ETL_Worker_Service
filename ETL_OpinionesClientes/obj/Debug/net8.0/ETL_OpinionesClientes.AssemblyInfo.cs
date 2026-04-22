@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ETL_OpinionesClientes")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+747e8d6429bb251d960723ccafb1d396257bac99")]
 [assembly: System.Reflection.AssemblyProductAttribute("ETL_OpinionesClientes")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ETL_OpinionesClientes")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

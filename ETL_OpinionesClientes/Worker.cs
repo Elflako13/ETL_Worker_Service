@@ -2,6 +2,7 @@
 using ETL_OpinionesClientes.Extractors;
 using ETL_OpinionesClientes.Models;
 using ETL_OpinionesClientes.Services;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System.Diagnostics;
@@ -10,19 +11,19 @@ namespace ETL_OpinionesClientes;
 
 public class Worker : BackgroundService
 {
+    private readonly IServiceScopeFactory _scopeFactory;
     private readonly IEnumerable<IExtractor> _extractors;
-    private readonly DataLoader _dataLoader;
     private readonly EtlSettings _settings;
     private readonly ILogger<Worker> _logger;
 
     public Worker(
+        IServiceScopeFactory scopeFactory,
         IEnumerable<IExtractor> extractors,
-        DataLoader dataLoader,
         IOptions<EtlSettings> settings,
         ILogger<Worker> logger)
     {
+        _scopeFactory = scopeFactory;
         _extractors = extractors;
-        _dataLoader = dataLoader;
         _settings = settings.Value;
         _logger = logger;
     }
@@ -31,6 +32,21 @@ public class Worker : BackgroundService
     {
         _logger.LogInformation("=== ETL Worker Service iniciado. Intervalo: {Min} min ===",
             _settings.IntervalMinutes);
+
+        // Cargar dimensiones antes del primer ciclo ETL
+        // Cargar dimensiones antes del primer ciclo ETL
+        using (var scope = _scopeFactory.CreateScope())
+        {
+            var dimLoader = scope.ServiceProvider.GetRequiredService<DimLoaderService>();
+            await dimLoader.CargarTodasLasDimensionesAsync(_settings.CsvBasePath, stoppingToken);
+        }
+
+        // Limpiar FACT_OPINIONES antes del primer ciclo ETL
+        using (var scope = _scopeFactory.CreateScope())
+        {
+            var factLoader = scope.ServiceProvider.GetRequiredService<FactLoaderService>();
+            await factLoader.LimpiarFactOpinionesAsync(stoppingToken);
+        }
 
         while (!stoppingToken.IsCancellationRequested)
         {
@@ -68,7 +84,11 @@ public class Worker : BackgroundService
 
         _logger.LogInformation("Total registros extraidos: {Total}", todosLosRegistros.Count);
 
-        await _dataLoader.CargarAsync(todosLosRegistros, ct);
+        using (var scope = _scopeFactory.CreateScope())
+        {
+            var dataLoader = scope.ServiceProvider.GetRequiredService<DataLoader>();
+            await dataLoader.CargarAsync(todosLosRegistros, ct);
+        }
 
         sw.Stop();
         _logger.LogInformation("─── Ciclo ETL completado en {Ms} ms ───", sw.ElapsedMilliseconds);
